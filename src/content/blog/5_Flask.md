@@ -39,6 +39,8 @@ if __name__ == "__main__":
     app.run(debug=True)
 ```
 
+<br>
+
 ### Pythonのコード解説
 ```
 @app.route("/", methods=["GET", "POST"])
@@ -68,6 +70,8 @@ render_template() は、HTMLテンプレートを読み込んで、ブラウザ�
 ・message=message：Pythonの変数 message の値をHTMLに渡す  
 という意味になります。  
 
+<br>
+
 ### HTMLのコードを書く
 templates/index.htmlに以下のように書きます。
 ```
@@ -89,6 +93,8 @@ templates/index.htmlに以下のように書きます。
     </body>
 </html>
 ```
+
+<br>
 
 ### Webサイトを起動する
 Flaskがまだ入っていない場合は、ターミナルで以下を実行します。
