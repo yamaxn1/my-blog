@@ -1,21 +1,103 @@
+
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+    .sort((a, b) =>
+        b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    )
+    .slice(0, 3);
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>Network Note</h1>
-			<h3>-IT技術ブログ-</h3>
-		</main>
-		<Footer />
-	</body>
+<html lang="ja">
+    <head>
+        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    </head>
+    <body>
+        <Header />
+        <main>
+            <h1>Network Note</h1>
+            <h3>-IT技術ブログ-</h3>
+
+            <section class="latest-posts">
+                <h2>最新記事</h2>
+
+                <ul>
+                    {posts.map((post) => (
+                        <li>
+                            <a href={`/blog/${post.id}/`}>
+                                <h4>{post.data.title}</h4>
+                                <p class="date">
+                                    <FormattedDate date={post.data.pubDate} />
+                                </p>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+
+                <a class="view-all" href="/blog/">
+                    すべての記事を見る →
+                </a>
+            </section>
+        </main>
+        <Footer />
+    </body>
 </html>
+
+<style>
+    .latest-posts {
+        margin-top: 3rem;
+    }
+
+    .latest-posts h2 {
+        font-size: 1.5em;
+        margin-bottom: 1rem;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    li {
+        margin-bottom: 1rem;
+    }
+
+    li a {
+        display: block;
+        padding: 1rem;
+        background: white;
+        border: 1px solid rgb(var(--gray-light));
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    li a:hover {
+        border-color: var(--accent);
+    }
+
+    h4 {
+        font-size: 1.1em;
+        margin: 0;
+    }
+
+    .date {
+        font-size: 0.8em;
+        color: rgb(var(--gray));
+        margin: 0.5rem 0 0;
+    }
+
+    .view-all {
+        display: block;
+        text-align: right;
+        font-size: 0.9em;
+    }
+</style>
