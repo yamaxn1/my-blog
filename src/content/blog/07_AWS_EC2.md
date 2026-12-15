@@ -1,7 +1,7 @@
 ---
 title: "EC2を使ってWebサーバーを作る【AWS】"
 description: "EC2についての記事"
-pubDate: 2026-12-14
+pubDate: 2026-12-15
 tags: ["AWS", "EC2"]
 ---
 ### 概要<br>
